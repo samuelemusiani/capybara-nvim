@@ -40,6 +40,15 @@ vim.keymap.set("n", "<leader>q", vim.diagnostic.setloclist, { desc = "Open diagn
 -- Don't use arrows, please
 local keymap = vim.keymap.set
 
+-- Toggle wrap and nowrap
+vim.keymap.set("n", "<leader>wr", function()
+	if vim.wo.wrap then
+		vim.wo.wrap = false
+	else
+		vim.wo.wrap = true
+	end
+end, { desc = "Toggle [W]rap" })
+
 local opts = { noremap = true, silent = true }
 local modes = { "n", "i", "v" }
 keymap(modes, "<Up>", "<Nop>", opts)
