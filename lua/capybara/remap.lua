@@ -37,9 +37,6 @@ vim.keymap.set("n", "]d", vim.diagnostic.goto_next, { desc = "Go to next [D]iagn
 vim.keymap.set("n", "<leader>e", vim.diagnostic.open_float, { desc = "Show diagnostic [E]rror messages" })
 vim.keymap.set("n", "<leader>q", vim.diagnostic.setloclist, { desc = "Open diagnostic [Q]uickfix list" })
 
--- Don't use arrows, please
-local keymap = vim.keymap.set
-
 -- Toggle wrap and nowrap
 vim.keymap.set("n", "<leader>wr", function()
 	if vim.wo.wrap then
@@ -49,6 +46,8 @@ vim.keymap.set("n", "<leader>wr", function()
 	end
 end, { desc = "Toggle [W]rap" })
 
+-- Don't use arrows, please
+local keymap = vim.keymap.set
 local opts = { noremap = true, silent = true }
 local modes = { "n", "i", "v" }
 keymap(modes, "<Up>", "<Nop>", opts)
