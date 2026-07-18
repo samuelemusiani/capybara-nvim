@@ -240,12 +240,8 @@ require("lazy").setup({
 			})
 			require("mason-tool-installer").setup({ ensure_installed = ensure_installed })
 
-			-- I don't know why we have to put this before mason-lspconfig,
-			-- but if we put it in the servers table above, it doesn't work for some reason.
-			-- This is only needed to attach ts_ls to .vue files
-			vim.lsp.config("ts_ls", {
-				filetypes = { "typescript", "javascript", "vue" },
-			})
+			-- for vue
+			require("capybara.vue_lsp").setup()
 
 			require("mason-lspconfig").setup({
 				handlers = {
