@@ -31,3 +31,6 @@ vim.wo.wrap = false
 -- Remove comments when pressing 'o' if on a commented line
 vim.cmd("autocmd BufEnter * set formatoptions-=o")
 vim.cmd("autocmd BufEnter * setlocal formatoptions-=o")
+
+-- Disable Copilot by default
+vim.cmd(":Copilot disable")
