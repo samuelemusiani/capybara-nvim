@@ -411,4 +411,11 @@ require("lazy").setup({
 	{
 		"github/copilot.vim",
 	},
+	{
+		"azratul/live-share.nvim",
+		dependencies = { "vhyrro/luarocks.nvim" },
+		config = function()
+			require("live-share").setup({ username = "samu", transport = "punch" })
+		end,
+	},
 })
