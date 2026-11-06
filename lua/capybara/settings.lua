@@ -24,7 +24,7 @@ vim.opt.mouse = ""
 
 vim.opt.spelllang = "en_us"
 
-vim.opt.shortmess = "I"
+vim.opt.shortmess:append("I")
 
 vim.wo.wrap = false
 
