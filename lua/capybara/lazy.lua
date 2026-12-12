@@ -429,4 +429,8 @@ require("lazy").setup({
 			require("live-share").setup({ username = "samu", transport = "punch" })
 		end,
 	},
+	{
+		"dlyongemallo/diffview-plus.nvim",
+		version = "*",
+	},
 })

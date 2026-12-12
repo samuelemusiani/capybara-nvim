@@ -46,6 +46,15 @@ vim.keymap.set("n", "<leader>wr", function()
 	end
 end, { desc = "Toggle [W]rap" })
 
+-- Toggle Diffview
+vim.keymap.set("n", "<leader>d", function()
+	if next(require("diffview.lib").views) == nil then
+		vim.cmd("DiffviewOpen")
+	else
+		vim.cmd("DiffviewClose")
+	end
+end, { desc = "Toggle [D]iffview" })
+
 -- Don't use arrows, please
 local keymap = vim.keymap.set
 local opts = { noremap = true, silent = true }
