@@ -243,6 +243,17 @@ require("lazy").setup({
 			-- for vue
 			require("capybara.vue_lsp").setup()
 
+			-- ltex-ls 16 needs Java 11+, but the system default java is 8.
+			-- Newer JDKs also cap XML entity size below what LanguageTool's grammar files need.
+			vim.lsp.config("ltex", {
+				-- Only start for LaTeX buffers. The lspconfig default also covers markdown,
+				-- gitcommit, html, text, ... which spawns the JVM in unrelated projects.
+				filetypes = { "tex", "plaintex", "bib" },
+				cmd_env = {
+					JAVA_OPTS = "-Djdk.xml.totalEntitySizeLimit=0 --enable-native-access=ALL-UNNAMED",
+				},
+			})
+
 			require("mason-lspconfig").setup({
 				handlers = {
 					function(server_name)
