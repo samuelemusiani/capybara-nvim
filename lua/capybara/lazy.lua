@@ -433,4 +433,52 @@ require("lazy").setup({
 		"dlyongemallo/diffview-plus.nvim",
 		version = "*",
 	},
+	{ -- Hunk/line staging from any working-tree buffer (also diffview's right pane)
+		"lewis6991/gitsigns.nvim",
+		event = { "BufReadPre", "BufNewFile" },
+		opts = {
+			on_attach = function(bufnr)
+				local gs = require("gitsigns")
+				local map = function(mode, lhs, rhs, desc)
+					vim.keymap.set(mode, lhs, rhs, { buffer = bufnr, desc = desc })
+				end
+				local range = function()
+					return { vim.fn.line("."), vim.fn.line("v") }
+				end
+
+				map("n", "]h", function()
+					gs.nav_hunk("next")
+				end, "Next git [H]unk")
+				map("n", "[h", function()
+					gs.nav_hunk("prev")
+				end, "Previous git [H]unk")
+
+				-- stage_hunk toggles: on an already staged hunk it unstages it
+				map("n", "<leader>hs", gs.stage_hunk, "[H]unk [S]tage/unstage")
+				map("v", "<leader>hs", function()
+					gs.stage_hunk(range())
+				end, "[H]unk [S]tage selected lines")
+				map("n", "<leader>hr", gs.reset_hunk, "[H]unk [R]eset")
+				map("v", "<leader>hr", function()
+					gs.reset_hunk(range())
+				end, "[H]unk [R]eset selected lines")
+				map("n", "<leader>hf", gs.stage_buffer, "[H]unk stage [F]ile")
+				map("n", "<leader>hp", gs.preview_hunk_inline, "[H]unk [P]review")
+				map("n", "<leader>hb", function()
+					gs.blame_line({ full = true })
+				end, "[H]unk [B]lame line")
+			end,
+		},
+	},
+	{ -- Magit-like git UI
+		"NeogitOrg/neogit",
+		cmd = "Neogit",
+		dependencies = {
+			"nvim-lua/plenary.nvim",
+			"dlyongemallo/diffview-plus.nvim",
+		},
+		opts = {
+			integrations = { diffview = true, telescope = true },
+		},
+	},
 })

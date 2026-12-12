@@ -55,6 +55,9 @@ vim.keymap.set("n", "<leader>d", function()
 	end
 end, { desc = "Toggle [D]iffview" })
 
+-- Open Neogit status
+vim.keymap.set("n", "<leader>n", "<cmd>Neogit<CR>", { desc = "[N]eogit" })
+
 -- Don't use arrows, please
 local keymap = vim.keymap.set
 local opts = { noremap = true, silent = true }
