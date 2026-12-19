@@ -47,6 +47,33 @@ The followings are some of the most important:
 - `<Space>y` copy the current selection into the system clipboard. This work in visual mode and with the `Y`, too.
 - `<Space>pv` open the vim file explorer.
 
+### Git and diffs
+
+- `<Space>d` open/close Diffview with the uncommitted changes.
+- `<Space>n` open Neogit (git status). Press `?` there to list its keys.
+
+Hunks (gitsigns). These work in any file in a git repo, including Diffview's right pane:
+- `]h` / `[h` go to the next/previous hunk.
+- `<Space>hs` stage the hunk under the cursor, or unstage it if it is already
+  staged. In visual mode it stages only the selected lines.
+- `<Space>hr` discard the hunk. In visual mode it discards only the selected lines.
+- `<Space>hf` stage the whole file.
+- `<Space>hp` preview the hunk inline.
+- `<Space>hb` show the full blame of the current line.
+
+Inside Diffview (`g?` lists all its keys):
+- `<Tab>` / `<S-Tab>` go to the next/previous file.
+- `]c` / `[c` go to the next/previous change (Vim's built-in diff motions).
+- `<Space>e` focus the file panel, `<Space>b` show/hide it. Inside Diffview
+  these keys do this instead of their usual action.
+- `-` in the file panel: stage/unstage the file.
+- `gf` open the file in the previous tab.
+- Unchanged lines are folded. The fold shows the function of the next change, like GitHub.
+- `zf` open the fold only from that function down. Press it again to open up
+  to the next outer scope (e.g. the class).
+- `zo` / `zc` / `za` open/close/toggle a fold.
+- `zR` open all folds, `zM` close all. Both also undo what `zf` did.
+
 ## For rust
 
 In order to get help for rust std you need to install `rust-src`:
