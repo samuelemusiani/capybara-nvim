@@ -432,6 +432,19 @@ require("lazy").setup({
 	{
 		"dlyongemallo/diffview-plus.nvim",
 		version = "*",
+		config = function()
+			-- GitHub-like folds: the fold text names the function of the next
+			-- hunk, zf opens the fold only from that function down
+			local diff_fold = require("capybara.diff_fold")
+			require("diffview").setup({
+				hooks = {
+					diff_buf_win_enter = function(_, winid)
+						diff_fold.on_win_enter(winid)
+					end,
+				},
+				keymaps = { view = diff_fold.keymaps },
+			})
+		end,
 	},
 	{ -- Hunk/line staging from any working-tree buffer (also diffview's right pane)
 		"lewis6991/gitsigns.nvim",
